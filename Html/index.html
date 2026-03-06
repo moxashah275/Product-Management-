@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ShopMate - Premium Store</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="../Css/style.css">
+    </head>
+    <body>
+
+        <nav
+            class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar">
+            <div class="container-fluid px-2">
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold text-warning" href="#"
+                    onclick="resetView()">
+                    <i class="fas fa-store me-2"></i>ShopMate
+                </a>
+
+                <!-- Toggle -->
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+
+                    <!-- CENTER SECTION -->
+                    <div class="nav-center">
+
+                        <!-- Search -->
+                        <div class="search-box">
+                            <div class="input-group">
+                                <input type="text" id="searchInput"
+                                    class="form-control"
+                                    placeholder="Search products..."
+                                    onkeyup="applyFilter()">
+                                <button class="btn btn-warning search-btn"
+                                    onclick="applyFilter()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <select id="categoryFilter"
+                            class="form-select nav-select"
+                            onchange="applyFilter()">
+                            <option value>Category</option>
+                            <option>Electronics</option>
+                            <option>Fashion</option>
+                            <option>Home</option>
+                        </select>
+
+                        <!-- Price -->
+                        <select id="priceFilter" class="form-select nav-select"
+                            onchange="applyFilter()">
+                            <option value>Price</option>
+                            <option value="0-1000">Under ₹1,000</option>
+                            <option value="1000-50000">Above ₹1,000</option>
+                        </select>
+
+                    </div>
+
+                    <!-- RIGHT SECTION -->
+                    <div class="nav-right">
+
+                        <!-- Logged Out -->
+                        <div id="loggedOutView">
+                            <button class="btn btn-warning nav-btn"
+                                onclick="openAuthModal('login')">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </div>
+
+                        <!-- Logged In -->
+                        <div id="loggedInView" style="display:none;"
+                            class="d-flex align-items-center gap-3 nav-auth-group">
+                            <!-- Role Badge -->
+                            <button id="roleBadge"
+                                class="btn btn-primary nav-btn d-none"
+                                disabled></button>
+
+                            <!-- Contact -->
+                            <button id="navMsgBtn"
+                                class="btn btn-info nav-btn"
+                                onclick="openContactModal()"
+                                style="display:none;">
+                                <i class="fas fa-envelope"></i> Contact
+                            </button>
+
+                            <!-- Add Product -->
+                            <button id="navAddBtn"
+                                class="btn btn-success nav-btn"
+                                onclick="openAddProductModal()"
+                                style="display:none;">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+
+                            <!-- Logout -->
+                            <button id="logoutBtn"
+                                class="btn btn-danger nav-btn d-none"
+                                onclick="logoutUser()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+
+                            <!-- Cart -->
+                            <button id="navCartBtn"
+                                class="btn btn-warning nav-btn"
+                                onclick="openCartPage()"
+                                style="display:none;">
+                                <i class="fas fa-shopping-cart"></i>
+                                Cart
+                                <span id="cartCount"
+                                    class="badge bg-dark ms-1">0</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+        <!-- ================= HERO ================= -->
+        <div id="heroSlider" class="carousel slide hero-section"
+            data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img
+                        src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=1600"
+                        class="d-block w-100 hero-img">
+                </div>
+                <div class="carousel-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600"
+                        class="d-block w-100 hero-img">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button"
+                data-bs-target="#heroSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button"
+                data-bs-target="#heroSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- ================= PRODUCT SECTION ================= -->
+        <div class="container-fluid px-4 py-4 main-content-area">
+            <div class="text-center mb-4">
+                <h2 class="section-title"><i
+                        class="fas fa-shopping-bag me-2 text-warning"></i>OUR
+                    PRODUCTS</h2>
+                <p class="text-muted small mt-2 mb-0">
+                    <span id="productCountInfo"></span></p>
+            </div>
+
+            <!-- Controls Row -->
+            <div
+                class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 controls-row">
+                <div class="d-flex align-items-center gap-2">
+                    <label
+                        class="fw-semibold mb-0 text-muted small">SHOW:</label>
+                    <select id="pageSize"
+                        class="form-select form-select-sm w-auto"
+                        onchange="changePageSize()">
+                        <option value="8">8</option>
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+
+                <nav>
+                    <ul class="pagination pagination-sm mb-0"
+                        id="pagination"></ul>
+                </nav>
+            </div>
+
+            <div class="row g-4" id="productContainer"></div>
+
+            <div id="noProductsMsg" class="text-center py-5"
+                style="display:none;">
+                <div class="alert alert-light border shadow-sm">
+                    <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No products found.</h5>
+                    <button class="btn btn-warning btn-sm mt-2"
+                        onclick="resetView()"><i
+                            class="fas fa-times me-1"></i>Clear Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CART PAGE ================= -->
+
+        <div class="container py-5" id="cartPage" style="display:none;">
+
+            <h2 class="text-center mb-4 fw-bold">🛒 Your Cart</h2>
+
+            <div id="cartItems"></div>
+
+            <h4 class="text-end mt-4 fw-bold">
+                Total: ₹ <span id="cartTotal">0</span>
+            </h4>
+
+            <div class="text-end mt-4 d-flex justify-content-end gap-3">
+
+                <button class="btn btn-success px-4" onclick="processPayment()">
+                    <i class="fas fa-credit-card me-2"></i>Pay Now
+                </button>
+
+                <button class="btn btn-secondary px-4"
+                    onclick="closeCartPage()">
+                    Back To Products
+                </button>
+
+            </div>
+
+        </div>
+        <!-- ================= PRODUCT DETAIL MODAL ================= -->
+        <div class="modal fade" id="productDetailModal" tabindex="-1">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg">
+                    <div class="modal-header border-0 pb-0">
+                        <span class="badge bg-warning text-dark"
+                            id="detailCategory"></span>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body pt-0">
+                        <div class="row">
+                            <div
+                                class="col-md-5 text-center p-3 bg-light rounded-start">
+                                <img id="detailImage"
+                                    class="img-fluid detail-img"
+                                    onerror="this.src='https://via.placeholder.com/400?text=No+Image';">
+                            </div>
+                            <div class="col-md-7 p-3">
+                                <h4 id="detailName" class="fw-bold"></h4>
+                                <div id="detailStatus" class="mb-2"></div>
+                                <h3 id="detailPrice"
+                                    class="text-danger fw-bold mb-3"></h3>
+                                <p id="detailDescription"
+                                    class="text-muted"></p>
+
+                                <hr class="my-4">
+
+                                <!-- Dynamic Action Icon Bar (Filled by JS) -->
+                                <div
+                                    class="d-flex justify-content-center gap-3 mt-3"
+                                    id="actionButtonsContainer">
+                                    <!-- Icons will be injected here based on Role -->
+                                </div>
+
+                                <small
+                                    class="text-muted d-block mt-4 text-center"
+                                    id="modalFooterNote">
+                                    <!-- Dynamic note -->
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= AUTH MODAL ================= -->
+        <div class="modal fade" id="authModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-header bg-dark text-white border-0">
+                        <h5 id="authModalTitle" class="fw-bold"><i
+                                class="fas fa-user-lock me-2"></i>Login</h5>
+                        <button class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="loginForm" onsubmit="handleLogin(event)">
+                            <input type="email" id="loginEmail"
+                                class="form-control mb-3" placeholder="Email"
+                                required>
+                            <input type="password" id="loginPassword"
+                                class="form-control mb-3" placeholder="Password"
+                                required>
+                            <button type="submit"
+                                class="btn btn-warning w-100 py-2 fw-bold">Login</button>
+                            <p class="text-center mt-2 mb-0">
+                                Don't have an account?
+                                <a href="#" class="fw-bold text-warning"
+                                    onclick="switchAuthForm('register')">Register
+                                    Here</a>
+                            </p>
+                        </form>
+
+                        <form id="registerForm" style="display:none;"
+                            onsubmit="handleRegister(event)">
+                            <input type="text" id="regName"
+                                class="form-control mb-3"
+                                placeholder="Full Name" required>
+                            <input type="email" id="regEmail"
+                                class="form-control mb-3" placeholder="Email"
+                                required>
+                            <input type="password" id="regPassword"
+                                class="form-control mb-3" placeholder="Password"
+                                required>
+                            <button type="submit"
+                                class="btn btn-success w-100 py-2 fw-bold">Register</button>
+                            <p class="text-center mt-3 mb-0">
+                                Already have an account?
+                                <a href="#" class="fw-bold text-primary"
+                                    onclick="switchAuthForm('login')">Login
+                                    Here</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ADD/EDIT PRODUCT MODAL ================= -->
+        <div class="modal fade" id="addProductModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-header bg-success text-white border-0">
+                        <h5 id="productModalTitle" class="fw-bold">Add New
+                            Product</h5>
+                        <button class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="addProductForm" onsubmit="saveProduct(event)">
+                            <input type="hidden" id="editProductId">
+                            <input type="text" id="addName"
+                                class="form-control mb-3"
+                                placeholder="Product Name *" required>
+                            <select id="addCategory" class="form-control mb-3"
+                                required>
+                                <option value>Select Category *</option>
+                                <option>Electronics</option>
+                                <option>Fashion</option>
+                                <option>Home</option>
+                            </select>
+                            <input type="number" id="addPrice"
+                                class="form-control mb-3"
+                                placeholder="Price (₹) *" required>
+                            <select id="addStatus" class="form-control mb-3">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                            <textarea id="addDescription"
+                                class="form-control mb-3"
+                                placeholder="Description" rows="3"></textarea>
+                            <input type="text" id="addImage"
+                                class="form-control mb-3"
+                                placeholder="Image URL">
+                            <button type="submit"
+                                class="btn btn-success w-100 py-2 fw-bold">Save
+                                Product</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CONTACT MODAL ================= -->
+        <div class="modal fade" id="contactModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+
+                    <div class="modal-header bg-info text-white border-0">
+                        <h5 class="fw-bold">
+                            <i class="fas fa-envelope me-2"></i>Contact /
+                            Inquiry
+                        </h5>
+                        <button class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body p-4">
+
+                        <form id="contactForm"
+                            onsubmit="handleContactSubmit(event)">
+
+                            <!-- NAME -->
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Full
+                                    Name</label>
+                                <input type="text"
+                                    id="contactName"
+                                    class="form-control"
+                                    placeholder="John"
+                                    required>
+
+                                <div class="invalid-feedback" id="nameError"
+                                    style="display:none;">
+                                    Name must contain only letters
+                                </div>
+                            </div>
+
+                            <!-- EMAIL -->
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Email
+                                    Address</label>
+
+                                <input type="email"
+                                    id="contactEmail"
+                                    class="form-control"
+                                    placeholder="john@example.com"
+                                    required>
+
+                                <div class="invalid-feedback" id="emailError"
+                                    style="display:none;">
+                                    Please enter a valid email
+                                </div>
+                            </div>
+
+                            <!-- MOBILE -->
+                            <div class="mb-3">
+
+                                <label class="form-label small fw-bold">Mobile
+                                    Number</label>
+
+                                <div class="d-flex gap-2">
+
+                                    <select id="countryCode" class="form-select"
+                                        style="max-width:120px;">
+
+                                        <option value="+91">+91 IND</option>
+                                        <option value="+1">+1 USA</option>
+                                        <option value="+44">+44 UK</option>
+                                        <option value="+971">+971 UAE</option>
+                                        <option value="+61">+61 AUS</option>
+
+                                    </select>
+
+                                    <input type="text"
+                                        id="contactMobile"
+                                        class="form-control"
+                                        placeholder="9876543210"
+                                        maxlength="10"
+                                        required>
+
+                                </div>
+
+                                <div class="invalid-feedback" id="mobileError"
+                                    style="display:none;">
+                                    Enter valid 10 digit mobile number
+                                </div>
+
+                            </div>
+
+                            <!-- MESSAGE -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    class="form-label small fw-bold">Message</label>
+
+                                <textarea
+                                    id="contactMessage"
+                                    class="form-control"
+                                    rows="4"
+                                    placeholder="Write at least 10 characters..."
+                                    required></textarea>
+
+                                <div class="invalid-feedback" id="messageError"
+                                    style="display:none;">
+                                    Message must be at least 10 characters
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                class="btn btn-info w-100 py-2 fw-bold text-white">
+
+                                <i class="fas fa-paper-plane me-2"></i>Send
+                                Message
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <footer class="bg-dark text-white text-center py-4 mt-auto">
+            <div class="container">
+                <h5 class="fw-bold text-warning mb-2">ShopMate</h5>
+                <p class="small text-muted mb-3">Premium Product Store |
+                    Designed by Moxa</p>
+                <div class="social-icons mb-3">
+                    <a href="#" target="_blank" class="social-link"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank" class="social-link"><i
+                            class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank" class="social-link"><i
+                            class="fab fa-linkedin-in"></i></a>
+                </div>
+                <p class="small mb-0">Contact US : 9429856324</p>
+                <p class="small mb-0">© 2026 ShopMate. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../JavaScript/script.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </body>
+</html>

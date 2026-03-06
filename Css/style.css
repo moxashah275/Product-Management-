@@ -1,0 +1,429 @@
+/* =========================
+   GLOBAL LAYOUT
+========================= */
+
+html, body{
+height:100%;
+}
+
+body{
+display:flex;
+flex-direction:column;
+min-height:100vh;
+background:#f4f6f9;
+font-family:'Segoe UI',sans-serif;
+margin:0;
+padding:0;
+overflow-x:hidden;
+}
+
+.main-content-area{
+flex:1;
+padding-top:20px;
+}
+
+footer{
+margin-top:auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.custom-navbar{
+background:linear-gradient(90deg,#1f1c2c,#928dab);
+padding:12px 0;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.navbar-collapse{
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+/* CENTER NAV AREA */
+
+.nav-center{
+display:flex;
+align-items:center;
+gap:15px;
+flex:1;
+margin:0 40px;
+}
+
+.search-box{
+flex:2;
+min-width:250px;
+}
+
+.nav-select{
+width:150px;
+}
+
+/* RIGHT NAV AREA */
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+/* BUTTON STYLE */
+
+.nav-btn{
+height:38px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+border-radius:30px;
+padding:6px 18px;
+font-weight:600;
+white-space:nowrap;
+transition:0.2s;
+}
+
+.nav-btn:hover{
+transform:translateY(-1px);
+}
+
+#navMsgBtn{
+background:linear-gradient(45deg,#17a2b8,#0dcaf0);
+border:none;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section{
+box-shadow:0 10px 20px rgba(0,0,0,0.05);
+}
+
+.hero-img{
+height:420px;
+object-fit:cover;
+filter:brightness(0.75);
+}
+
+/* =========================
+   PRODUCT CARDS
+========================= */
+
+.product-card{
+border:none;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+transition:all 0.3s ease;
+cursor:pointer;
+background:#fff;
+overflow:hidden;
+}
+
+.product-card:hover{
+transform:translateY(-6px) scale(1.02);
+box-shadow:0 18px 35px rgba(0,0,0,0.18);
+border:1px solid #ff9900;
+}
+
+.product-card img{
+height:200px;
+object-fit:cover;
+width:100%;
+transition:transform 0.4s ease;
+}
+
+.product-card:hover img{
+transform:scale(1.05);
+}
+
+.product-card .card-body{
+padding:16px;
+text-align:center;
+}
+
+.product-card .card-title{
+font-weight:700;
+color:#333;
+margin-bottom:6px;
+font-size:0.95rem;
+line-height:1.3;
+height:38px;
+overflow:hidden;
+}
+
+.price{
+color:#ff9900;
+font-weight:800;
+font-size:1.1rem;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls-row{
+background:white;
+padding:10px 15px;
+border-radius:8px;
+border:1px solid #eee;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination{
+margin-bottom:0;
+gap:4px;
+}
+
+.pagination .page-link{
+color:#333;
+border-radius:4px !important;
+width:32px;
+height:32px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:1px solid #ddd;
+background:#fff;
+font-weight:600;
+font-size:13px;
+transition:0.2s;
+}
+
+.pagination .page-item.active .page-link{
+background:#ff9900;
+color:#000;
+border-color:#ff9900;
+}
+
+.pagination .page-link:hover{
+background:#333;
+color:#fff;
+border-color:#333;
+transform:scale(1.05);
+}
+
+/* =========================
+   MODALS
+========================= */
+
+.modal-content{
+border-radius:15px;
+border:none;
+overflow:hidden;
+}
+
+.detail-img{
+max-height:300px;
+object-fit:contain;
+}
+
+/* =========================
+   ACTION ICONS
+========================= */
+
+.action-icon-btn{
+width:48px;
+height:48px;
+border-radius:50%;
+border:none;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1rem;
+transition:all 0.3s ease;
+cursor:pointer;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.action-icon-btn.view-btn{
+background:#e3f2fd;
+color:#0d6efd;
+border:2px solid #0d6efd;
+}
+
+.action-icon-btn.view-btn:hover{
+background:#0d6efd;
+color:#fff;
+transform:scale(1.1);
+}
+
+.action-icon-btn.update-btn{
+background:#fff3cd;
+color:#e68a00;
+border:2px solid #ff9900;
+}
+
+.action-icon-btn.update-btn:hover{
+background:#ff9900;
+color:#000;
+transform:scale(1.1);
+}
+
+.action-icon-btn.delete-btn{
+background:#f8d7da;
+color:#dc3545;
+border:2px solid #dc3545;
+}
+
+.action-icon-btn.delete-btn:hover{
+background:#dc3545;
+color:#fff;
+transform:scale(1.1);
+}
+
+/* =========================
+   CART UI
+========================= */
+
+#cartPage .card{
+border-radius:12px;
+transition:0.2s;
+}
+
+#cartPage .card:hover{
+transform:scale(1.01);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.social-icons{
+display:flex;
+justify-content:center;
+gap:15px;
+}
+
+.social-link{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#222;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-size:16px;
+transition:all 0.3s ease;
+text-decoration:none;
+}
+
+.social-link:hover{
+background:#ff9900;
+color:#000;
+transform:translateY(-4px);
+box-shadow:0 8px 15px rgba(255,153,0,0.4);
+}
+
+/* =========================
+   BUTTON EFFECT
+========================= */
+
+.btn{
+transition:all 0.2s ease;
+}
+
+.btn:hover{
+transform:translateY(-1px);
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+
+@media (max-width:991px){
+
+.hero-img{
+height:250px;
+}
+
+.product-card img{
+height:150px;
+}
+
+/* NAVBAR STACK */
+
+.navbar-collapse{
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+width:100%;
+}
+
+/* CENTER NAV AREA */
+
+.nav-center{
+flex-direction:column;
+width:100%;
+margin:10px 0;
+gap:12px;
+padding:0 10px;
+}
+
+/* SEARCH + DROPDOWN */
+
+.search-box{
+width:100%;
+}
+
+.nav-select{
+width:100%;
+max-width:100%;
+}
+
+/* RIGHT SECTION */
+
+.nav-right{
+width:100%;
+margin-top:10px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+/* LOGIN AREA */
+
+#loggedInView,
+#loggedOutView{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+width:100%;
+}
+
+/* LOGIN BUTTON CENTER */
+
+.nav-btn{
+width:40%;
+max-width:250px;
+margin:auto;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* CONTROLS */
+
+.controls-row{
+flex-direction:column;
+gap:10px;
+}
+
+.controls-row nav{
+width:100%;
+display:flex;
+justify-content:center;
+}
+
+}
